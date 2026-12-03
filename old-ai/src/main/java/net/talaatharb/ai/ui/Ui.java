@@ -48,7 +48,9 @@ final class Ui implements AutoCloseable {
 
     static HBox controls(Node... nodes) {
         HBox box = new HBox(10, nodes);
-        box.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        box.setAlignment(javafx.geometry.Pos.BOTTOM_LEFT);
+        box.setFillHeight(false);
+        box.getStyleClass().add("control-row");
         return box;
     }
 
@@ -60,6 +62,12 @@ final class Ui implements AutoCloseable {
 
     static Spinner<Integer> integer(int min, int max, int value) {
         Spinner<Integer> spinner = new Spinner<>(min, max, value);
+        spinner.setPrefWidth(95);
+        return spinner;
+    }
+
+    static Spinner<Double> decimal(double min, double max, double value, double step) {
+        Spinner<Double> spinner = new Spinner<>(min, max, value, step);
         spinner.setPrefWidth(95);
         return spinner;
     }

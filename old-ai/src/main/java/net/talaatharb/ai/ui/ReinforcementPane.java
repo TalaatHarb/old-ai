@@ -19,9 +19,9 @@ final class ReinforcementPane extends VBox {
 
     ReinforcementPane(Ui ui) {
         Spinner<Integer> episodes = Ui.integer(100, 10000, 2000);
-        Spinner<Double> alpha = new Spinner<>(0.01, 1.0, 0.2, 0.05);
-        Spinner<Double> gamma = new Spinner<>(0.0, 1.0, 0.95, 0.05);
-        Spinner<Double> epsilon = new Spinner<>(0.0, 1.0, 0.15, 0.05);
+        Spinner<Double> alpha = Ui.decimal(0.01, 1.0, 0.2, 0.05);
+        Spinner<Double> gamma = Ui.decimal(0.0, 1.0, 0.95, 0.05);
+        Spinner<Double> epsilon = Ui.decimal(0.0, 1.0, 0.15, 0.05);
         Spinner<Integer> seed = Ui.integer(0, 100000, 42);
         Label status = Ui.status();
         NumberAxis x = new NumberAxis();

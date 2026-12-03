@@ -1,6 +1,6 @@
 # Classical AI Visualizer
 
-A JavaFX desktop laboratory for understanding classical AI. Seven vertical tabs
+A JavaFX desktop laboratory for understanding classical AI. Ten vertical tabs
 combine interactive controls, inspectable results, and original implementations
 with **AIMA-Java 3.0.0**.
 
@@ -13,6 +13,9 @@ with **AIMA-Java 3.0.0**.
 | Expert systems | Original positive-rule forward chaining | Selectable facts, rule base, ordered explanation trace |
 | Decision trees | Original numeric binary CART with weighted Gini splits | Sample scatter chart, decision map, inspectable tree diagram |
 | Random forests | Original bootstrapped CART ensemble with random features and majority voting | Ensemble probability map, scatter chart, individual tree diagrams |
+| Recommender systems | Original user-based collaborative filtering with shared-item cosine similarity | Editable ratings matrix, ranked predictions, neighbor explanations |
+| SVM | Original linear soft-margin SVM using primal subgradient optimization | Sample scatter chart, separator/margin map, objective curve |
+| Clustering | Original k-means++ initialization and Lloyd iteration | Cluster/centroid scatter chart, step-by-step trace, SSE curve |
 
 ## Run
 
@@ -79,8 +82,13 @@ Probability currently demonstrates a two-node fault/alarm network. Expert-system
 facts are positive observations; absent facts are unknown, not negated.
 Q-learning uses a small deterministic grid, with a 200-step episode limit.
 Tree/forest classification uses synthetic two-feature noisy XOR data and reports
-accuracy on a separate held-out dataset. These are educational implementations,
-not production diagnostic or ML systems.
+accuracy on a separate held-out dataset. Collaborative filtering uses ratings
+from 1 to 5 (0 means missing), at least two shared ratings, and no cold-start
+fallback. SVM is a linear binary classifier with approximate full-batch primal
+optimization, not a kernel or exact dual solver. K-means uses synthetic unlabeled
+point clouds, exposes initialization and every iteration, and retains centroids
+for empty clusters. These are educational implementations, not production
+diagnostic or ML systems.
 
 JavaFX's built-in **BarChart, LineChart and ScatterChart** are used wherever
 suitable. Custom Canvas views are reserved for search grids, policies, decision

@@ -29,6 +29,9 @@ public final class MainView extends BorderPane implements AutoCloseable {
         add("Expert systems", new ExpertPane());
         add("Decision trees", new LearningPane(ui, false));
         add("Random forests", new LearningPane(ui, true));
+        add("Recommender systems", new RecommenderPane());
+        add("SVM", new SvmPane(ui));
+        add("Clustering", new ClusteringPane(ui));
         setCenter(tabs);
         Label footer = new Label("AIMA-Java 3.0.0 + original implementations  |  JavaFX 2D charts and custom diagrams");
         footer.setPadding(new Insets(10, 22, 10, 22));

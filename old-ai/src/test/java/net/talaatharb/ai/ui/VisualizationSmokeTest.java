@@ -9,9 +9,13 @@ import java.util.concurrent.atomic.AtomicReference;
 import javafx.application.Platform;
 import javafx.scene.chart.Chart;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Slider;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 import org.junit.jupiter.api.Test;
@@ -37,11 +41,11 @@ class VisualizationSmokeTest {
                 new VisualizationApplication().start(stage.get());
                 view.set((MainView) stage.get().getScene().getRoot());
                 assertTrue(stage.get().isMaximized());
-                assertEquals(7, view.get().tabs().getTabs().size());
+                assertEquals(10, view.get().tabs().getTabs().size());
                 return null;
             });
             String[] buttons = {"search-run", "logic-run", "probability-run", "rl-run",
-                    "expert-run", "tree-run", "forest-run"};
+                    "expert-run", "tree-run", "forest-run", "recommender-run", "svm-run", "clustering-run"};
             for (int i = 0; i < buttons.length; i++) {
                 int index = i;
                 String id = buttons[i];
@@ -53,6 +57,7 @@ class VisualizationSmokeTest {
                     Button button = (Button) tab.getContent().lookup("#" + id);
                     assertNotNull(button, id);
                     assertTrue(button.isVisible());
+                    assertControlAlignment(tab.getContent());
                     button.fire();
                     return null;
                 });
@@ -72,7 +77,7 @@ class VisualizationSmokeTest {
                     } else if (index == 4) {
                         assertTrue(((TextArea) content.lookup("#expert-trace")).getText()
                                 .contains("backup_before_cleanup"));
-                    } else if (index == 2 || index == 3 || index == 5 || index == 6) {
+                    } else if (index == 2 || index == 3 || index >= 5) {
                         assertFalse(((javafx.scene.chart.XYChart<?, ?>) content.lookupAll(".chart")
                                 .stream().filter(Chart.class::isInstance).findFirst().orElseThrow())
                                 .getData().isEmpty());
@@ -91,6 +96,19 @@ class VisualizationSmokeTest {
                 assertEquals(4, table.getItems().size());
                 return null;
             });
+            fx(() -> {
+                view.get().tabs().getSelectionModel().select(7);
+                var content = view.get().tabs().getTabs().get(7).getContent();
+                ((ComboBox<?>) content.lookup("#recommender-item")).getSelectionModel().select(2);
+                ((Button) content.lookup("#recommender-edit")).fire();
+                var chart = (javafx.scene.chart.XYChart<?, ?>) content.lookup("#recommendation-chart");
+                assertEquals(2, chart.getData().getFirst().getData().size());
+                view.get().tabs().getSelectionModel().select(9);
+                content = view.get().tabs().getTabs().get(9).getContent();
+                ((Button) content.lookup("#clustering-step")).fire();
+                assertEquals(1, ((Slider) content.lookup("#clustering-progress")).getValue());
+                return null;
+            });
             assertNull(uncaught.get(), () -> "Uncaught JavaFX error: " + uncaught.get());
         } finally {
             fx(() -> {
@@ -103,6 +121,21 @@ class VisualizationSmokeTest {
                 Platform.exit();
                 return null;
             });
+        }
+    }
+
+    private static void assertControlAlignment(javafx.scene.Node content) {
+        for (var node : content.lookupAll(".control-row")) {
+            HBox row = (HBox) node;
+            Double bottom = null;
+            for (var child : row.getChildren()) {
+                var control = child instanceof VBox labeled ? labeled.getChildren().getLast() : child;
+                double y = control.localToScene(control.getBoundsInLocal()).getMaxY();
+                if (bottom != null) {
+                    assertEquals(bottom, y, 1.0, "Button/field bottoms must align within each control row.");
+                }
+                bottom = y;
+            }
         }
     }
 
