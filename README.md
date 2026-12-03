@@ -1,2 +1,97 @@
-# old-ai
-An application for building understanding of classical AI algorithms.
+# Classical AI Visualizer
+
+A JavaFX desktop laboratory for understanding classical AI. Seven vertical tabs
+combine interactive controls, inspectable results, and original implementations
+with **AIMA-Java 3.0.0**.
+
+| Tab | Working demonstration | Visualization |
+| --- | --- | --- |
+| Search | Original BFS and Manhattan A*, plus AIMA BFS on the same editable maze | Grid, expansion playback, step control, shortest route |
+| Logic | Original truth-table enumeration using AIMA parsing/model evaluation, compared with AIMA TT-ENTAILS | Truth table with explicit counterexamples |
+| Probability | Original Bayes rule compared with AIMA exact Bayesian-network enumeration | Prior/posterior bar chart and editable model probabilities |
+| Reinforcement learning | Original epsilon-greedy tabular Q-learning | Policy/value grid, greedy route, episode-return line chart |
+| Expert systems | Original positive-rule forward chaining | Selectable facts, rule base, ordered explanation trace |
+| Decision trees | Original numeric binary CART with weighted Gini splits | Sample scatter chart, decision map, inspectable tree diagram |
+| Random forests | Original bootstrapped CART ensemble with random features and majority voting | Ensemble probability map, scatter chart, individual tree diagrams |
+
+## Run
+
+Install **JDK 21 or newer** and **Maven 3.9+**. A graphical desktop is required;
+Linux also needs GTK 3. From the repository root on Windows:
+
+```powershell
+mvn -f old-ai\pom.xml javafx:run
+```
+
+On Linux/macOS, use `mvn -f old-ai/pom.xml javafx:run`.
+Dependencies are downloaded from Maven Central; the demonstrations need no
+network access afterward. Training runs off the JavaFX application thread.
+
+## Build and verify
+
+```powershell
+mvn -f old-ai\pom.xml clean verify
+mvn -f old-ai\pom.xml verify "-Djavafx.smoke=true" "-Dprism.order=sw"
+mvn -f old-ai\pom.xml -Prelease package
+java -jar old-ai\target\old-ai-0.0.1-SNAPSHOT-all.jar
+```
+
+Desktop smoke tests are opt-in locally. They render every tab, run every
+demonstration, and inspect the results. On headless Linux run them through
+`xvfb-run -a mvn -f old-ai/pom.xml verify -Djavafx.smoke=true -Dprism.order=sw`.
+Coverage reports are generated under `old-ai/target/site/jacoco`.
+Release JARs include JavaFX native libraries for **the build machine's platform**;
+they are not universal JARs and do not bundle a JRE.
+
+## Structure and CI
+
+The layout follows [nn-approximations](https://github.com/TalaatHarb/nn-approximations):
+a nested Maven application, `net.talaatharb` packages, separated algorithms and UI,
+JUnit 5, JaCoCo, and a plain launcher for shaded desktop JARs.
+
+```text
+old-ai/
+  pom.xml
+  src/main/java/net/talaatharb/ai/
+    algorithms/              # UI-independent implementations and AIMA adapters
+    ui/                      # JavaFX controls, charts and custom diagrams
+    VisualizationLauncher.java
+  src/test/java/net/talaatharb/ai/
+    algorithms/
+    ui/
+.github/workflows/
+  maven.yml                  # Linux, Windows and macOS verification + desktop smoke
+  release.yml                # vX.Y.Z tags: verified per-platform JARs and checksums
+```
+
+Pull requests and pushes to `develop`, `master`, or `main` run the three-platform
+build, tests, and coverage reporting. A tag such as `v0.1.0` builds all platforms
+before publishing a GitHub release; `v0.1.0-rc.1` creates a prerelease.
+Releases also include the corresponding OpenJFX source archive with its native
+code, build scripts, and third-party notices.
+
+## Educational scope and references
+
+Examples are deliberately bounded and reproducible. Search uses four-way,
+unit-cost movement. Logic supports up to 10 propositional symbols, not first-order
+logic; inconsistent knowledge bases explicitly report vacuous entailment.
+Probability currently demonstrates a two-node fault/alarm network. Expert-system
+facts are positive observations; absent facts are unknown, not negated.
+Q-learning uses a small deterministic grid, with a 200-step episode limit.
+Tree/forest classification uses synthetic two-feature noisy XOR data and reports
+accuracy on a separate held-out dataset. These are educational implementations,
+not production diagnostic or ML systems.
+
+JavaFX's built-in **BarChart, LineChart and ScatterChart** are used wherever
+suitable. Custom Canvas views are reserved for search grids, policies, decision
+maps and tree topology. No 3D rendering is required for these initial examples;
+the [Oracle JavaFX 3D guide](https://docs.oracle.com/javase/8/javafx/graphics-tutorial/javafx-3d-graphics.htm)
+is a reference for future genuinely three-dimensional scenarios.
+
+Conceptual references: Russell and Norvig's *Artificial Intelligence: A Modern
+Approach* (search, propositional inference, Bayesian reasoning, reinforcement
+learning and learning from examples), and
+[AIMA-Java](https://github.com/aimacode/aima-java). No book content is reproduced.
+The project retains its Apache-2.0 license; AIMA-Java is MIT-licensed and OpenJFX
+is GPLv2 with the Classpath Exception. Runtime license texts and source references
+are included under `META-INF` in release JARs.

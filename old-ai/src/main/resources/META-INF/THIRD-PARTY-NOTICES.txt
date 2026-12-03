@@ -1,0 +1,18 @@
+Classical AI Visualizer runtime dependencies
+
+AIMA-Java Core 3.0.0
+Copyright (c) 2015 aima-java contributors
+License: MIT; see licenses/AIMA-MIT.txt in this directory.
+Project and source: https://github.com/aimacode/aima-java/tree/AIMA3e
+
+OpenJFX 21.0.2 (javafx-base, javafx-graphics, javafx-controls)
+Copyright Oracle and/or its affiliates and OpenJFX contributors.
+License: GNU General Public License version 2 with the Classpath Exception.
+See licenses/OpenJFX-LICENSE.txt in this directory.
+Project: https://openjfx.io/
+Corresponding source, including native code, build scripts and third-party notices:
+https://github.com/openjdk/jfx21u
+https://github.com/openjdk/jfx21u/tree/21.0.2%2B5
+
+These dependencies are used without modification. Their licenses apply to their
+own code independently of the application's Apache License 2.0.
