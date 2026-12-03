@@ -30,6 +30,48 @@ On Linux/macOS, use `mvn -f old-ai/pom.xml javafx:run`.
 Dependencies are downloaded from Maven Central; the demonstrations need no
 network access afterward. Training runs off the JavaFX application thread.
 
+## Screenshots
+
+### Search
+
+![Search tab with an editable maze and route visualization](img/Search.PNG)
+
+### Logic
+
+![Logic tab with propositional entailment and a truth table](img/Logic.PNG)
+
+### Probability
+
+![Probability tab with Bayesian belief updates](img/Bayesian.PNG)
+
+### Reinforcement learning
+
+![Reinforcement learning tab with Q-learning policy and learning curve](img/QLearning.PNG)
+
+### Expert systems
+
+![Expert systems tab with facts, rules and inference explanations](img/ExpertSystem.PNG)
+
+### Decision trees
+
+![Decision trees tab with classification results and tree visualization](img/DecisionTree.PNG)
+
+### Random forests
+
+![Random forests tab with ensemble predictions and individual trees](img/RandomForest.PNG)
+
+### Recommender systems
+
+![Recommender systems tab with editable ratings and recommendations](img/RecommenderSystem.PNG)
+
+### SVM
+
+![SVM tab with a linear separator, margin and optimization curve](img/SVM.PNG)
+
+### Clustering
+
+![Clustering tab with cluster assignments, centroids and iteration trace](img/Clustering.PNG)
+
 ## Build and verify
 
 ```powershell
