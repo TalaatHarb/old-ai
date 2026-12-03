@@ -110,7 +110,10 @@ old-ai/
 ```
 
 Pull requests and pushes to `develop`, `master`, or `main` run the three-platform
-build, tests, and coverage reporting. A tag such as `v0.1.0` builds all platforms
+build, tests, and coverage reporting on `ubuntu-24.04`, `windows-2022`, and
+`macos-15` (ARM64). Both workflows use checkout v7 to detect this repository's
+SHA-256 object format; older checkout versions initialize SHA-1 repositories.
+A tag such as `v0.1.0` builds all platforms
 before publishing a GitHub release; `v0.1.0-rc.1` creates a prerelease.
 Releases also include the corresponding OpenJFX source archive with its native
 code, build scripts, and third-party notices.
